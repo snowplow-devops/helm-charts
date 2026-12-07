@@ -1,0 +1,11 @@
+# expect: every item needs a non-empty targetGroupARN
+# Must be rejected, and the error must match the expect header above.
+global:
+  cloud: aws
+service:
+  deploy: true
+  aws:
+    targetGroupARN: arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/legacy/0123456789abcdef
+    targetGroupBindings:
+      - name: alb
+        targetGroupARN: ""            # empty, with the legacy ARN set

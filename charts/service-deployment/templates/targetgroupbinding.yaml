@@ -14,16 +14,26 @@ spec:
   targetGroupARN: {{ .Values.service.aws.targetGroupARN }}
 {{- end }}
 {{- $arns := list .Values.service.aws.targetGroupARN }}
+{{- $names := list (include "app.fullname" .) }}
 {{- range $b := .Values.service.aws.targetGroupBindings }}
-{{- if has $b.targetGroupARN $arns }}
-{{- fail (printf "service.aws.targetGroupBindings: targetGroupARN %q is empty or bound more than once; two bindings on one target group deregister each other's targets" $b.targetGroupARN) }}
+{{- $arn := required "service.aws.targetGroupBindings: every item needs a non-empty targetGroupARN" $b.targetGroupARN }}
+{{- if has $arn $arns }}
+{{- fail (printf "service.aws.targetGroupBindings: targetGroupARN %q is bound more than once; two bindings on one target group deregister each other's targets" $arn) }}
 {{- end }}
-{{- $arns = append $arns $b.targetGroupARN }}
+{{- $arns = append $arns $arn }}
+{{- $name := printf "%s-%s" (include "app.fullname" $) (toString $b.name) }}
+{{- if or (gt (len $name) 63) (not (regexMatch "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$" $name)) }}
+{{- fail (printf "service.aws.targetGroupBindings: binding name %q must be a lowercase DNS label of at most 63 characters; set a short, non-empty name" $name) }}
+{{- end }}
+{{- if has $name $names }}
+{{- fail (printf "service.aws.targetGroupBindings: binding name %q is used more than once" $name) }}
+{{- end }}
+{{- $names = append $names $name }}
 ---
 apiVersion: elbv2.k8s.aws/v1beta1
 kind: TargetGroupBinding
 metadata:
-  name: {{ include "app.fullname" $ }}-{{ $b.name }}
+  name: {{ $name }}
   labels:
     {{- include "snowplow.labels" $ | nindent 4 }}
 spec:
