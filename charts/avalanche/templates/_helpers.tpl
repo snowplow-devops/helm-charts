@@ -308,9 +308,9 @@ off, it runs /bin/sh -c wget as charts before 0.13.0 did.
 The component's own binaryHealthcheck wins when set. Both values are tested for
 nil, not truthiness, so an explicit false is honoured. A missing top-level value
 (e.g. `helm upgrade --reuse-values` from a release before 0.13.0) counts as the
-default, true. The string forms "true"/"false" (from --set-string, or a
-Terraform helm_release set) are read as booleans; any other value fails the
-render rather than silently picking a probe.
+default, true. The string forms "true"/"false", in any case (from
+--set-string, or a Terraform helm_release set), are read as booleans;
+any other value fails the render rather than silently picking a probe.
 
 Args: dict "ctx" <root> "override" <component's binaryHealthcheck, may be nil>
 */}}

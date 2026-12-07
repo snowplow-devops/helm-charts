@@ -66,7 +66,7 @@ The `healthcheck` subcommand ships in avalanche 0.37.0. With older images, set `
 
 **Upgrading with `helm upgrade --reuse-values` from 0.12.1 or earlier:** the reused values have no `binaryHealthcheck` key, and a missing key counts as `true`. With images older than 0.37.0, pass `--set binaryHealthcheck=false` on that upgrade, or move the images to 0.37.0 or later in the same change. The same goes for the default mutable tags (`latest`, and `kubernetes` for observerKubernetes) with `pullPolicy: IfNotPresent`: a node that still has a pre-0.37.0 image cached under that tag runs it without the `healthcheck` subcommand, so pin a tag of 0.37.0 or later (or set `binaryHealthcheck: false`) wherever that can happen.
 
-The value must be a boolean; the strings `"true"` and `"false"` (from `--set-string` or a Terraform `helm_release` `set`) are accepted, and anything else fails the render.
+The value must be a boolean; the strings `"true"` and `"false"`, in any case (from `--set-string` or a Terraform `helm_release` `set`), are accepted, and anything else fails the render.
 
 ### Debugging a distroless pod
 
