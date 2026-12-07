@@ -1,6 +1,6 @@
 # service-deployment
 
-![Version: 0.44.1](https://img.shields.io/badge/Version-0.44.1-informational?style=flat-square)
+![Version: 0.45.0](https://img.shields.io/badge/Version-0.45.0-informational?style=flat-square)
 
 A Helm Chart to setup a generic deployment with optional service/hpa/vpa bindings
 
@@ -100,6 +100,7 @@ A Helm Chart to setup a generic deployment with optional service/hpa/vpa binding
 | service.additionalPorts | list | `[]` | Additional ports to expose on the Kubernetes Service |
 | service.annotations | object | `{}` | Map of annotations to add to the service |
 | service.aws.targetGroupARN | string | `""` | EC2 TargetGroup ARN to bind the service onto |
+| service.aws.targetGroupBindings | list | `[]` | Extra TargetGroupBindings, one per target group (a target group has one health check). Each item: name (suffix of the binding name {fullname}-{name}), targetGroupARN, port (default service.port) and targetType (default ip). Each targetGroupARN must be unique: two bindings on one target group deregister each other's targets |
 | service.basicAuth | object | `{"enabled":false,"users":""}` | Basic authentication configuration |
 | service.basicAuth.enabled | bool | `false` | Enable basic authentication |
 | service.basicAuth.users | string | `""` | htpasswd-formatted users string (bcrypt hash, e.g. "user:$2y$05$...") |

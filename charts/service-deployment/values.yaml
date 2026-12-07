@@ -192,6 +192,15 @@ service:
   aws:
     # -- EC2 TargetGroup ARN to bind the service onto
     targetGroupARN: ""
+    # -- Extra TargetGroupBindings, one per target group (a target group has one health check).
+    # Each item: name (suffix of the binding name {fullname}-{name}), targetGroupARN, port (default service.port)
+    # and targetType (default ip). Each targetGroupARN must be unique: two bindings on one target group
+    # deregister each other's targets
+    targetGroupBindings: []  # @schema item: object; itemRequired: [name, targetGroupARN]
+    #  - name: alb
+    #    targetGroupARN: arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/main/0123456789abcdef
+    #    port: 8443
+    #    targetType: ip
   gcp:
     # -- Name of the Network Endpoint Group to bind onto
     networkEndpointGroupName: ""
