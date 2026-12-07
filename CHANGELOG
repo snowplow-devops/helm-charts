@@ -1,3 +1,7 @@
+Version 0.3.69 (2026-12-07)
+---------------------------
+charts/avalanche-0.13.0: Exec probes run the avalanche binary's healthcheck subcommand instead of /bin/sh -c wget, so distroless images (avalanche 0.40.0+) go Ready. New top-level binaryHealthcheck (default true, a missing value counts as true) with a per-component override; set false for images older than 0.37.0, which renders the 0.12.1 probes unchanged apart from the chart-version labels
+
 Version 0.3.68 (2026-11-27)
 ---------------------------
 charts/service-deployment-0.44.1: Leave replicas out of the Deployment when deployment.replicas is null and the HPA is off. It used to render an empty replicas field, so every upgrade sent replicas: null, Kubernetes reset the count to 1 and an external autoscaler such as KEDA had to scale back up. With a number set, or the HPA on, the rendered output is unchanged apart from the chart-version labels

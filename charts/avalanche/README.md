@@ -57,3 +57,23 @@ The chart resolves preset values via the `avalanche.componentResources`, `avalan
 ## Background
 
 The pre-0.3.0 chart shipped a single set of resource defaults sized for demos, not for load generation. At 500 RPS the injector OOMKilled, took a heartbeat-miss restart, then fell off the NATS rate update. Consumers (snowman sandbox path, DS4 collector tests) carried per-field overrides in their own values.yaml templates to work around this. Presets centralise the sizing decision in the chart so consumers can pick a preset and stop carrying overrides — see ticket QA-780 for the full design and the calibration data behind these numbers.
+
+## Binary healthcheck
+
+From 0.13.0, the top-level `binaryHealthcheck` (default `true`) makes every component's liveness and readiness exec probe run `/opt/snowplow/avalanche healthcheck --url http://<release>-nats:8222/healthz` instead of `/bin/sh -c "wget -q --spider ..."`. The check is the same, a GET to the NATS monitor endpoint, but the images no longer need a shell, so they run on the distroless base that avalanche uses from 0.40.0. With a shell probe, a distroless pod never goes Ready. NATS, the controller and mock-target keep their `httpGet` probes, which never needed a shell.
+
+The `healthcheck` subcommand ships in avalanche 0.37.0. With older images, set `binaryHealthcheck: false`: every component then renders the same probes as 0.12.1. A component's own `binaryHealthcheck` (for example `observer.binaryHealthcheck: false`) overrides the top-level value for that component when set; leave it unset to follow the top-level value.
+
+**Upgrading with `helm upgrade --reuse-values` from 0.12.1 or earlier:** the reused values have no `binaryHealthcheck` key, and a missing key counts as `true`. With images older than 0.37.0, pass `--set binaryHealthcheck=false` on that upgrade, or move the images to 0.37.0 or later in the same change. The same goes for the default mutable tags (`latest`, and `kubernetes` for observerKubernetes) with `pullPolicy: IfNotPresent`: a node that still has a pre-0.37.0 image cached under that tag runs it without the `healthcheck` subcommand, so pin a tag of 0.37.0 or later (or set `binaryHealthcheck: false`) wherever that can happen.
+
+The value must be a boolean; the strings `"true"` and `"false"` (from `--set-string` or a Terraform `helm_release` `set`) are accepted, and anything else fails the render.
+
+### Debugging a distroless pod
+
+A distroless image has no shell, so `kubectl exec -it <pod> -- sh` fails. Attach an ephemeral debug container that shares the component's process namespace instead:
+
+```bash
+kubectl debug -it <pod> --image=busybox --target=<container>
+```
+
+`--target` names the avalanche container (for example `observer`), so `ps` and `/proc/1/root` show the component's processes and filesystem.

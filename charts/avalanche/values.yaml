@@ -15,6 +15,15 @@ global:
 # The ConfigMap content is unchanged either way; only the deployment args/env differ.
 legacyMode: true
 
+# Container probes. true (default): every component's liveness and readiness
+# probes exec `/opt/snowplow/avalanche healthcheck --url http://<release>-nats:8222/healthz`,
+# so the images need no shell (distroless, avalanche 0.40.0+). Needs avalanche
+# images >= 0.37.0. false: probes run `/bin/sh -c "wget -q --spider ..."` as
+# before 0.13.0, for older images. A component's own `binaryHealthcheck` (for
+# example `observer.binaryHealthcheck: false`), when set, overrides this for
+# that component; none is set by default, so every component follows this value.
+binaryHealthcheck: true
+
 # Sizing preset. Selects per-component CPU/memory/replicas/workers defaults from
 # the `presets:` map below.
 #

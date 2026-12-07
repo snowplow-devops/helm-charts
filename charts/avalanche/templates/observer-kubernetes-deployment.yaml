@@ -77,18 +77,14 @@ spec:
           livenessProbe:
             exec:
               command:
-                - /bin/sh
-                - -c
-                - wget -q --spider http://{{ include "avalanche.fullname" . }}-nats:8222/healthz
+                {{- include "avalanche.natsProbeCommand" (dict "ctx" . "override" .Values.observerKubernetes.binaryHealthcheck) | nindent 16 }}
             initialDelaySeconds: 30
             periodSeconds: 60
             failureThreshold: 5
           readinessProbe:
             exec:
               command:
-                - /bin/sh
-                - -c
-                - wget -q --spider http://{{ include "avalanche.fullname" . }}-nats:8222/healthz
+                {{- include "avalanche.natsProbeCommand" (dict "ctx" . "override" .Values.observerKubernetes.binaryHealthcheck) | nindent 16 }}
             initialDelaySeconds: 5
             periodSeconds: 10
       volumes:
@@ -173,18 +169,14 @@ spec:
           livenessProbe:
             exec:
               command:
-                - /bin/sh
-                - -c
-                - wget -q --spider http://{{ include "avalanche.fullname" . }}-nats:8222/healthz
+                {{- include "avalanche.natsProbeCommand" (dict "ctx" . "override" .Values.observerKubernetes.binaryHealthcheck) | nindent 16 }}
             initialDelaySeconds: 30
             periodSeconds: 60
             failureThreshold: 5
           readinessProbe:
             exec:
               command:
-                - /bin/sh
-                - -c
-                - wget -q --spider http://{{ include "avalanche.fullname" . }}-nats:8222/healthz
+                {{- include "avalanche.natsProbeCommand" (dict "ctx" . "override" .Values.observerKubernetes.binaryHealthcheck) | nindent 16 }}
             initialDelaySeconds: 5
             periodSeconds: 10
       volumes:
