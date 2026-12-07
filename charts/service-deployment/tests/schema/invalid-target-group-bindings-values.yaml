@@ -1,0 +1,9 @@
+# expect: service.aws.targetGroupBindings.0: targetGroupARN is required
+# Must be rejected, and the error must match the expect header above.
+global:
+  cloud: aws
+service:
+  deploy: true
+  aws:
+    targetGroupBindings:
+      - name: alb               # no targetGroupARN

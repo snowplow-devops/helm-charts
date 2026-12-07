@@ -1,5 +1,6 @@
 {{- if .Values.service.deploy }}
-{{- if and (eq .Values.global.cloud "aws")  (ne .Values.service.aws.targetGroupARN "") }}
+{{- if eq .Values.global.cloud "aws" }}
+{{- if ne .Values.service.aws.targetGroupARN "" }}
 apiVersion: elbv2.k8s.aws/v1beta1
 kind: TargetGroupBinding
 metadata:
@@ -11,5 +12,26 @@ spec:
     name: {{ include "app.fullname" . }}
     port: {{ .Values.service.port }}
   targetGroupARN: {{ .Values.service.aws.targetGroupARN }}
+{{- end }}
+{{- $arns := list .Values.service.aws.targetGroupARN }}
+{{- range $b := .Values.service.aws.targetGroupBindings }}
+{{- if has $b.targetGroupARN $arns }}
+{{- fail (printf "service.aws.targetGroupBindings: targetGroupARN %q is empty or bound more than once; two bindings on one target group deregister each other's targets" $b.targetGroupARN) }}
+{{- end }}
+{{- $arns = append $arns $b.targetGroupARN }}
+---
+apiVersion: elbv2.k8s.aws/v1beta1
+kind: TargetGroupBinding
+metadata:
+  name: {{ include "app.fullname" $ }}-{{ $b.name }}
+  labels:
+    {{- include "snowplow.labels" $ | nindent 4 }}
+spec:
+  serviceRef:
+    name: {{ include "app.fullname" $ }}
+    port: {{ $b.port | default $.Values.service.port }}
+  targetGroupARN: {{ $b.targetGroupARN }}
+  targetType: {{ $b.targetType | default "ip" }}
+{{- end }}
 {{- end }}
 {{- end }}

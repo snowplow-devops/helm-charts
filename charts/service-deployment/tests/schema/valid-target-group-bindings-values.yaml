@@ -1,0 +1,13 @@
+global:
+  cloud: aws
+service:
+  deploy: true
+  port: 8080
+  aws:
+    targetGroupBindings:
+      - name: alb
+        targetGroupARN: arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/main/0123456789abcdef
+        port: 8443
+      - name: alb-sink
+        targetGroupARN: arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/sink/0123456789abcdef
+        targetType: ip
