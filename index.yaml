@@ -2659,6 +2659,39 @@ entries:
     version: 0.1.0
   service-deployment:
   - apiVersion: v2
+    created: "2026-12-07T18:17:50.888643388Z"
+    dependencies:
+    - name: dockerconfigjson
+      repository: https://snowplow-devops.github.io/helm-charts
+      version: 0.1.0
+    - name: cloudserviceaccount
+      repository: https://snowplow-devops.github.io/helm-charts
+      version: 0.3.0
+    description: A Helm Chart to setup a generic deployment with optional service/hpa/vpa
+      bindings
+    digest: 35d1e0435c96b5bcce240ad12b3f3ec2f4ac617ebb1f7b9282f78a9a96b2fc30
+    home: https://github.com/snowplow-devops/helm-charts
+    icon: https://raw.githubusercontent.com/snowplow-devops/helm-charts/master/docs/logo/snowplow.png
+    keywords:
+    - service
+    - deployment
+    maintainers:
+    - email: 3116331+Andy-Hay@users.noreply.github.com
+      name: Andy-Hay
+      url: https://github.com/Andy-Hay
+    - email: ianarsenault@users.noreply.github.com
+      name: ianarsenault
+      url: https://github.com/ianarsenault
+    - email: jamesarems@users.noreply.github.com
+      name: jamesarems
+      url: https://github.com/jamesarems
+    name: service-deployment
+    sources:
+    - https://github.com/snowplow-devops/helm-charts
+    urls:
+    - https://github.com/snowplow-devops/helm-charts/releases/download/service-deployment-0.45.0/service-deployment-0.45.0.tgz
+    version: 0.45.0
+  - apiVersion: v2
     created: "2026-11-27T17:04:21.298209394Z"
     dependencies:
     - name: dockerconfigjson
@@ -5357,4 +5390,4 @@ entries:
     urls:
     - https://github.com/snowplow-devops/helm-charts/releases/download/vertical-pod-autoscaler-0.1.0/vertical-pod-autoscaler-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-27T17:04:21.298481761Z"
+generated: "2026-12-07T18:17:50.88901349Z"
