@@ -1,3 +1,7 @@
+Version 0.3.69 (2026-12-07)
+---------------------------
+charts/service-deployment-0.45.0: Add service.aws.targetGroupBindings (default []), a list of extra TargetGroupBindings named {fullname}-{name} on the same Service, each with its own targetGroupARN, port (default service.port) and targetType (default ip). A target group has one health check, so a workload that needs two (for example /health and /sink-health behind one ALB) needs two bindings; service.aws.targetGroupARN renders one only. The chart fails to render when a targetGroupARN is empty or bound more than once, because two bindings on one target group deregister each other's targets. service.aws.targetGroupARN is unchanged. With default values the rendered output is unchanged apart from the chart-version labels and the checksum/values annotation (TECOPS-19640)
+
 Version 0.3.68 (2026-11-27)
 ---------------------------
 charts/service-deployment-0.44.1: Leave replicas out of the Deployment when deployment.replicas is null and the HPA is off. It used to render an empty replicas field, so every upgrade sent replicas: null, Kubernetes reset the count to 1 and an external autoscaler such as KEDA had to scale back up. With a number set, or the HPA on, the rendered output is unchanged apart from the chart-version labels
