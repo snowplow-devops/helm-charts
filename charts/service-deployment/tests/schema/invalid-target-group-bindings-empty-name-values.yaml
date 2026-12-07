@@ -1,0 +1,11 @@
+# expect: must be a lowercase DNS label of at most 63 characters
+# Must be rejected, and the error must match the expect header above.
+global:
+  cloud: aws
+service:
+  deploy: true
+  aws:
+    targetGroupARN: arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/legacy/0123456789abcdef
+    targetGroupBindings:
+      - name: ""                      # renders a trailing hyphen
+        targetGroupARN: arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/a/0123456789abcdef

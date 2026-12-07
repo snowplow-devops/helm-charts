@@ -489,7 +489,7 @@
                             "type": "string"
                         },
                         "targetGroupBindings": {
-                            "description": "Extra TargetGroupBindings, one per target group (a target group has one health check). Each item: name (suffix of the binding name {fullname}-{name}), targetGroupARN, port (default service.port) and targetType (default ip). Each targetGroupARN must be unique: two bindings on one target group deregister each other's targets",
+                            "description": "Extra TargetGroupBindings, one per target group (a target group has one health check). {fullname}-{name} must be a unique lowercase DNS label of at most 63 characters. Each item: name (suffix of the binding name {fullname}-{name}), targetGroupARN, port (default service.port) and targetType (default ip). Each targetGroupARN must be unique: two bindings on one target group deregister each other's targets",
                             "type": "array",
                             "items": {
                                 "type": "object",

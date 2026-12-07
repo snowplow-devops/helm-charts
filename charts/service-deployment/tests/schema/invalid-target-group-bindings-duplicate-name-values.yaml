@@ -1,0 +1,13 @@
+# expect: is used more than once
+# Must be rejected, and the error must match the expect header above.
+global:
+  cloud: aws
+service:
+  deploy: true
+  aws:
+    targetGroupARN: arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/legacy/0123456789abcdef
+    targetGroupBindings:
+      - name: alb
+        targetGroupARN: arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/a/0123456789abcdef
+      - name: alb                     # same name, other ARN
+        targetGroupARN: arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/b/0123456789abcdef
