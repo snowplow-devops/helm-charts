@@ -76,6 +76,8 @@ readinessProbe:
     path: ""
     # -- Port for readiness health checks (defaults to service.port when unset)
     port:  # @schema type: [integer, "null"]
+    # -- Scheme for readiness health checks: HTTP, or HTTPS for a container that serves TLS on the probe port
+    scheme: HTTP  # @schema enum: [HTTP, HTTPS]
   exec:
     # -- Command/arguments to execute to determine readiness
     command: []
@@ -92,6 +94,8 @@ livenessProbe:
     path: ""
     # -- Port for liveness health checks (defaults to service.port when unset)
     port:  # @schema type: [integer, "null"]
+    # -- Scheme for liveness health checks: HTTP, or HTTPS for a container that serves TLS on the probe port
+    scheme: HTTP  # @schema enum: [HTTP, HTTPS]
   exec:
     # -- Command/arguments to execute to determine liveness
     command: []

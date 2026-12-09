@@ -1,3 +1,7 @@
+Version 0.3.70 (2026-12-09)
+---------------------------
+charts/service-deployment-0.46.0: Add readinessProbe.httpGet.scheme and livenessProbe.httpGet.scheme (default HTTP, HTTP or HTTPS). The probes used to be HTTP only, so a container that serves TLS on its probe port, and has no plain HTTP port, could never become Ready. With default values, or with probe values that do not set scheme, the rendered output is unchanged apart from the chart-version labels and the checksum/values annotation
+
 Version 0.3.69 (2026-12-07)
 ---------------------------
 charts/service-deployment-0.45.0: Add service.aws.targetGroupBindings (default []), a list of extra TargetGroupBindings named {fullname}-{name} on the same Service, each with its own targetGroupARN, port (default service.port) and targetType (default ip). A target group has one health check, so a workload that needs two (for example /health and /sink-health behind one ALB) needs two bindings; service.aws.targetGroupARN renders one only. The chart fails to render when a targetGroupARN is empty or bound more than once, because two bindings on one target group deregister each other's targets, and when a binding name is repeated or is not a lowercase DNS label of at most 63 characters. service.aws.targetGroupARN is unchanged. With default values the rendered output is unchanged apart from the chart-version labels and the checksum/values annotation
