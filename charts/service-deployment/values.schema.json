@@ -329,6 +329,14 @@
                                 "integer",
                                 "null"
                             ]
+                        },
+                        "scheme": {
+                            "description": "Scheme for liveness health checks: HTTP, or HTTPS for a container that serves TLS on the probe port",
+                            "type": "string",
+                            "enum": [
+                                "HTTP",
+                                "HTTPS"
+                            ]
                         }
                     }
                 },
@@ -444,6 +452,14 @@
                             "type": [
                                 "integer",
                                 "null"
+                            ]
+                        },
+                        "scheme": {
+                            "description": "Scheme for readiness health checks: HTTP, or HTTPS for a container that serves TLS on the probe port",
+                            "type": "string",
+                            "enum": [
+                                "HTTP",
+                                "HTTPS"
                             ]
                         }
                     }

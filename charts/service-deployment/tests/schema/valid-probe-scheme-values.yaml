@@ -1,0 +1,18 @@
+# A container that serves TLS only on 8443: both probes use HTTPS on that port.
+service:
+  deploy: true
+  port: 8080
+  additionalPorts:
+    - name: https
+      port: 8443
+      targetPort: 8443
+readinessProbe:
+  httpGet:
+    path: /health
+    port: 8443
+    scheme: HTTPS
+livenessProbe:
+  httpGet:
+    path: /health
+    port: 8443
+    scheme: HTTPS

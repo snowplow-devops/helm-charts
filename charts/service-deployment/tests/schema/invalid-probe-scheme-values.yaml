@@ -1,0 +1,6 @@
+# expect: readinessProbe.httpGet.scheme must be one of the following
+# Must be rejected, and the error must match the expect header above.
+readinessProbe:
+  httpGet:
+    path: /health
+    scheme: TCP               # only HTTP or HTTPS
