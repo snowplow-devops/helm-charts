@@ -2,7 +2,9 @@
 # Validate each chart's schema fixtures against its values.schema.json.
 #
 # Fixtures live in charts/<chart>/tests/schema/:
-#   valid-*.yaml    must render cleanly
+#   valid-*.yaml    must render cleanly, and the output must contain the text
+#                   of every "# expect-render: <text>" header (optional; \n in
+#                   <text> is a newline, to check lines that belong together)
 #   invalid-*.yaml  must be REJECTED, and the error must match the file's
 #                   "# expect: <substring>" header
 #
@@ -62,7 +64,18 @@ for chart in "${charts[@]}"; do
     case "$name" in
       valid-*)
         if (( rc == 0 )); then
-          echo "  ok      $name"; (( pass++ ))
+          missing=""
+          while IFS= read -r want; do
+            printf -v needle '%b' "$want"
+            [[ "$out" == *"$needle"* ]] || missing="$want"
+          done < <(sed -n 's/^# expect-render: //p' "$f")
+          if [[ -n "$missing" ]]; then
+            echo "  FAIL    $name -- rendered, but the output does not contain:"
+            echo "            $missing"
+            (( fail++ ))
+          else
+            echo "  ok      $name"; (( pass++ ))
+          fi
         else
           echo "  FAIL    $name -- expected to render, but was rejected:"
           printf '%s\n' "$out" | grep -E '^-|Error' | sed 's/^/            /' | head -5

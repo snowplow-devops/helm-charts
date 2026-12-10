@@ -1,4 +1,7 @@
-# A container that serves TLS only on 8443: both probes use HTTPS on that port.
+# expect-render: path: /ready\n            port: 8443\n            scheme: HTTPS
+# expect-render: path: /live\n            port: 8080\n            scheme: HTTP\n
+# Readiness on HTTPS, liveness with no scheme: each probe must render its own
+# scheme, and an unset scheme must render the default HTTP.
 service:
   deploy: true
   port: 8080
@@ -8,11 +11,9 @@ service:
       targetPort: 8443
 readinessProbe:
   httpGet:
-    path: /health
+    path: /ready
     port: 8443
     scheme: HTTPS
 livenessProbe:
   httpGet:
-    path: /health
-    port: 8443
-    scheme: HTTPS
+    path: /live
