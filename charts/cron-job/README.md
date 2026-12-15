@@ -1,6 +1,6 @@
 # cron-job
 
-![Version: 0.16.0](https://img.shields.io/badge/Version-0.16.0-informational?style=flat-square)
+![Version: 0.17.0](https://img.shields.io/badge/Version-0.17.0-informational?style=flat-square)
 
 A Helm Chart to deploy an arbitrary container as a cron job.
 
@@ -27,6 +27,7 @@ A Helm Chart to deploy an arbitrary container as a cron job.
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
+| affinity | object | `{}` | Affinity for the cron job pods. Supports podAffinity, podAntiAffinity, or nodeAffinity |
 | backoffLimit | int | `6` | The number of retries to attempt before marking the job as failed |
 | cloudserviceaccount.aws.roleARN | string | `""` | IAM Role ARN to bind to the k8s service account |
 | cloudserviceaccount.azure.managedIdentityId | string | `""` | Workload managed identity id to bind to the k8s service account |

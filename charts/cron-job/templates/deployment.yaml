@@ -50,6 +50,11 @@ spec:
             {{- toYaml . | nindent 12 }}
           {{- end }}
 
+          {{- with $.Values.affinity }}
+          affinity:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+
           {{- if or $.Values.configMaps $.Values.extraVolumes }}
           volumes:
           {{- range $v := $.Values.configMaps }}

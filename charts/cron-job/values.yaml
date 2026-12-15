@@ -78,6 +78,9 @@ resources: {}
 tolerations:
   - operator: Exists
 
+# -- Affinity for the cron job pods. Supports podAffinity, podAntiAffinity, or nodeAffinity
+affinity: {}
+
 # -- Container security context configuration
 # These defaults follow kubesec.io best practices for hardened deployments.
 #
