@@ -1,3 +1,7 @@
+Version 0.3.71 (2026-12-15)
+---------------------------
+charts/cron-job-0.17.0: Add affinity (default {}), so jobs can be required to run on specific nodes, such as Karpenter-provisioned ones. With default values the rendered output is unchanged apart from the chart-version labels and the checksum/values annotation
+
 Version 0.3.70 (2026-12-09)
 ---------------------------
 charts/service-deployment-0.46.0: Add readinessProbe.httpGet.scheme and livenessProbe.httpGet.scheme (default HTTP, HTTP or HTTPS). The probes used to be HTTP only, so a container that serves TLS on its probe port, and has no plain HTTP port, could never become Ready. With default values, or with probe values that do not set scheme, the rendered output is unchanged apart from the chart-version labels and the checksum/values annotation
