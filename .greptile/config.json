@@ -1,0 +1,21 @@
+{
+  "autoApprove": {
+    "enabled": true,
+    "riskCeiling": "medium",
+    "filters": {
+      "excludePaths": [
+        ".greptile/**",
+        "CODEOWNERS",
+        ".github/CODEOWNERS",
+        "docs/CODEOWNERS",
+        "charts/**",
+        ".github/workflows/release.yml",
+        "scripts/**",
+        "CLAUDE.md",
+        ".claude/**",
+        ".pre-commit-config.yaml",
+        "**/Chart.yaml"
+      ]
+    }
+  }
+}
