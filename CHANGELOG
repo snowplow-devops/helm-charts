@@ -1,3 +1,7 @@
+Version 0.3.72 (2026-12-26)
+---------------------------
+charts/aws-otel-collector-0.20.0: Bump version used to 0.52.0 (#385)
+
 Version 0.3.71 (2026-12-15)
 ---------------------------
 charts/cron-job-0.17.0: Add affinity (default {}), so jobs can be required to run on specific nodes, such as Karpenter-provisioned ones. With default values the rendered output is unchanged apart from the chart-version labels and the checksum/values annotation

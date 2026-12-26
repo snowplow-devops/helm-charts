@@ -43,7 +43,7 @@ helm delete aws-otel-collector --namespace kube-system
 | nameOverride | string | `""` | Overrides the name given to the deployment (default: .Release.Name) |
 | fullnameOverride | string | `""` | Overrides the full-name given to the deployment resources (default: .Release.Name) |
 | image.repository | string | `"public.ecr.aws/aws-observability/aws-otel-collector"` | Image to use for deploying |
-| image.tag | string | `"v0.33.1"` |  |
+| image.tag | string | `"v0.52.0"` |  |
 | image.pullPolicy | string | `"IfNotPresent"` |  |
 | kube_state_metrics_enabled | bool | `false` | Whether to collect kube-state-metrics |
 | performance_log_retention_in_days | int | `30` | The retention for performance log group |
