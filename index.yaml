@@ -423,6 +423,26 @@ entries:
     version: 0.1.0
   aws-otel-collector:
   - apiVersion: v1
+    appVersion: v0.52.0
+    created: "2026-12-28T17:56:50.021793656Z"
+    description: A Helm chart to deploy aws-otel-collector project
+    digest: f644a37426bdfa22d3c43e6b73837f06cbae24f283c340803851fb298bb6eab2
+    home: https://github.com/snowplow-devops/helm-charts
+    icon: https://raw.githubusercontent.com/snowplow-devops/helm-charts/master/docs/logo/snowplow.png
+    keywords:
+    - eks
+    - telemetry
+    maintainers:
+    - email: 3116331+Andy-Hay@users.noreply.github.com
+      name: Andy-Hay
+      url: https://github.com/Andy-Hay
+    name: aws-otel-collector
+    sources:
+    - https://github.com/snowplow-devops/helm-charts
+    urls:
+    - https://github.com/snowplow-devops/helm-charts/releases/download/aws-otel-collector-0.20.0/aws-otel-collector-0.20.0.tgz
+    version: 0.20.0
+  - apiVersion: v1
     appVersion: v0.51.0
     created: "2026-11-25T15:34:02.110935452Z"
     description: A Helm chart to deploy aws-otel-collector project
@@ -5448,4 +5468,4 @@ entries:
     urls:
     - https://github.com/snowplow-devops/helm-charts/releases/download/vertical-pod-autoscaler-0.1.0/vertical-pod-autoscaler-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-15T17:05:39.942452079Z"
+generated: "2026-12-28T17:56:50.022245007Z"
