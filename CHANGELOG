@@ -1,3 +1,7 @@
+Version 0.3.73 (2026-12-30)
+---------------------------
+charts/aws-otel-collector-0.21.0: Fix the collector failing to start on v0.52.0 with "'metrics' has invalid keys: include". That release removed the filter processor's legacy include/exclude settings, so filter/include_metrics now uses an equivalent OTTL condition. The same metrics are kept as before, and the new config also works on v0.51.0 (#387)
+
 Version 0.3.72 (2026-12-26)
 ---------------------------
 charts/aws-otel-collector-0.20.0: Bump version used to 0.52.0 (#385)
