@@ -38,23 +38,24 @@ data:
 {{- end }}
 {{- end }}
       filter/include_metrics:
+        # Conditions select what to DROP: anything not in this list is dropped
+        error_mode: ignore
         metrics:
-          include:
-            match_type: strict
-            metric_names:
-              - pod_cpu_utilization
-              - pod_cpu_utilization_over_pod_limit
-              - pod_memory_utilization
-              - pod_memory_utilization_over_pod_limit
-              - pod_number_of_running_containers
-              - pod_number_of_container_restarts
-              - pod_cpu_reserved_capacity
-              - pod_memory_reserved_capacity
-              - pod_network_tx_bytes
-              - cluster_node_count
-              - node_cpu_utilization
-              - node_memory_utilization
-              - pod_container_status_terminated_reason_oom_killed
+          metric:
+            - >-
+              metric.name != "pod_cpu_utilization" and
+              metric.name != "pod_cpu_utilization_over_pod_limit" and
+              metric.name != "pod_memory_utilization" and
+              metric.name != "pod_memory_utilization_over_pod_limit" and
+              metric.name != "pod_number_of_running_containers" and
+              metric.name != "pod_number_of_container_restarts" and
+              metric.name != "pod_cpu_reserved_capacity" and
+              metric.name != "pod_memory_reserved_capacity" and
+              metric.name != "pod_network_tx_bytes" and
+              metric.name != "cluster_node_count" and
+              metric.name != "node_cpu_utilization" and
+              metric.name != "node_memory_utilization" and
+              metric.name != "pod_container_status_terminated_reason_oom_killed"
       resource/strip_attributes:
         attributes:
           - key: kubernetes
@@ -175,23 +176,24 @@ data:
 {{- end }}
 {{- end }}
       filter/include_metrics:
+        # Conditions select what to DROP: anything not in this list is dropped
+        error_mode: ignore
         metrics:
-          include:
-            match_type: strict
-            metric_names:
-              - pod_cpu_utilization
-              - pod_cpu_utilization_over_pod_limit
-              - pod_memory_utilization
-              - pod_memory_utilization_over_pod_limit
-              - pod_number_of_running_containers
-              - pod_number_of_container_restarts
-              - pod_cpu_reserved_capacity
-              - pod_memory_reserved_capacity
-              - pod_network_tx_bytes
-              - cluster_node_count
-              - node_cpu_utilization
-              - node_memory_utilization
-              - pod_container_status_terminated_reason_oom_killed
+          metric:
+            - >-
+              metric.name != "pod_cpu_utilization" and
+              metric.name != "pod_cpu_utilization_over_pod_limit" and
+              metric.name != "pod_memory_utilization" and
+              metric.name != "pod_memory_utilization_over_pod_limit" and
+              metric.name != "pod_number_of_running_containers" and
+              metric.name != "pod_number_of_container_restarts" and
+              metric.name != "pod_cpu_reserved_capacity" and
+              metric.name != "pod_memory_reserved_capacity" and
+              metric.name != "pod_network_tx_bytes" and
+              metric.name != "cluster_node_count" and
+              metric.name != "node_cpu_utilization" and
+              metric.name != "node_memory_utilization" and
+              metric.name != "pod_container_status_terminated_reason_oom_killed"
       resource/strip_attributes:
         attributes:
           - key: kubernetes
